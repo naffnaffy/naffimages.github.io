@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Name — Photographer</title>
+<meta name="description" content="Photographer, artist and director. Portfolio." />
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#141414;
+    --muted:#6b6760;
+    --paper:#ffffff;
+    --serif:"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    --sans:"Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
+  header{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 32px;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);
+  }
+  .logo{font-family:var(--serif);font-size:20px;letter-spacing:.04em;text-transform:capitalize;}
+  nav{display:flex;flex-wrap:wrap;gap:22px}
+  nav a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:4px 0;position:relative;}
+  nav a:hover,nav a.active{color:var(--ink)}
+  .menu-toggle{display:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  main{max-width:1280px;margin:0 auto;padding:0 32px}
+  .view{display:none;padding:56px 0 96px;animation:fade .35s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .back{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:32px;}
+  .back:hover{color:var(--ink)}
+  .view-title{font-family:var(--serif);font-size:clamp(32px,4.5vw,52px);font-weight:400;letter-spacing:.01em;margin-bottom:8px;}
+  .view-sub{color:var(--muted);max-width:520px;margin-bottom:48px}
+  #view-home{padding-top:72px}
+  .hero{margin-bottom:80px}
+  .hero .kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,8vw,96px);line-height:1.02;letter-spacing:.01em;}
+  .hero p{margin-top:24px;color:var(--muted);max-width:460px}
+  .index-row{display:grid;grid-template-columns:64px 1fr auto;align-items:baseline;gap:24px;padding:26px 4px;transition:padding .25s ease;cursor:pointer;}
+  .index-row:hover{padding-left:16px}
+  .index-row .num{font-size:13px;color:var(--muted);font-family:var(--serif)}
+  .index-row .label{font-family:var(--serif);font-size:clamp(22px,3vw,32px);letter-spacing:.01em}
+  .index-row .desc{font-size:13px;color:var(--muted);text-align:right;max-width:280px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px}
+  .work{cursor:pointer}
+  .work .frame{overflow:hidden;background:var(--paper);}
+  .work img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;transition:transform .5s ease,filter .5s ease;}
+  .work.landscape img{aspect-ratio:4/3}
+  .work:hover img{transform:scale(1.045);filter:brightness(.96)}
+  .work .meta{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:12px;letter-spacing:.06em}
+  .work .meta .t{text-transform:uppercase}
+  .work .meta .y{color:var(--muted)}
+  .media-list{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+  .video-card{cursor:pointer}
+  .video-card .frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#2b2a27,#4a4741);}
+  .video-card .frame img{width:100%;height:100%;object-fit:cover;opacity:.85}
+  .play{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:rgba(251,250,247,.9);display:flex;align-items:center;justify-content:center;}
+  .play::before{content:"";border-left:16px solid var(--ink);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+  .video-card .meta{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;letter-spacing:.06em}
+  .video-card .meta .y{color:var(--muted)}
+  .bio{display:grid;grid-template-columns:1.4fr 1fr;gap:64px}
+  .bio p{margin-bottom:18px;max-width:560px}
+  .bio .side h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+  .clients{list-style:none;columns:2;gap:24px}
+  .clients li{padding:6px 0;font-size:14px}
+  .contact{margin-top:48px;padding-top:28px}
+  .contact a{font-family:var(--serif);font-size:22px}
+  .contact a:hover{text-decoration:underline}
+  footer{padding:28px 32px;max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);letter-spacing:.06em;}
+  footer .social{display:flex;gap:18px}
+  footer a:hover{color:var(--ink)}
+  #lightbox{position:fixed;inset:0;z-index:100;display:none;background:rgba(20,20,20,.94);align-items:center;justify-content:center;padding:40px;}
+  #lightbox.open{display:flex}
+  #lightbox img{max-width:100%;max-height:100%;object-fit:contain}
+  #lightbox .close{position:absolute;top:24px;right:28px;color:#f3f1ec;font-size:28px;line-height:1;}
+  #lightbox .cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#f3f1ec;font-size:13px;letter-spacing:.08em}
+  @media (max-width:900px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .media-list{grid-template-columns:1fr}
+    .bio{grid-template-columns:1fr;gap:40px}
+  }
+  @media (max-width:640px){
+    header{padding:18px 20px}
+    main{padding:0 20px}
+    .menu-toggle{display:block}
+    nav{position:fixed;inset:0;background:var(--bg);z-index:-1;flex-direction:column;justify-content:center;align-items:center;gap:28px;opacity:0;pointer-events:none;transition:opacity .3s ease;}
+    nav.open{opacity:1;pointer-events:auto;z-index:40}
+    nav a{font-size:18px}
+    .grid{grid-template-columns:1fr}
+    .index-row{grid-template-columns:40px 1fr;gap:14px}
+    .index-row .desc{display:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" data-nav="home">Your Name</a>
+  <button class="menu-toggle" id="menuToggle">Menu</button>
+  <nav id="nav">
+    <a data-nav="photographs">Photographs</a>
+    <a data-nav="objects">Objects</a>
+    <a data-nav="videos">Videos</a>
+    <a data-nav="bio">Bio</a>
+  </nav>
+</header>
+<main>
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="kicker">Portfolio — 2023 / 2026</div>
+      <h1>Your Name</h1>
+      <p>Artist. Photographer. Director. Working between editorial, portrait and documentary image — based in your city, available worldwide.</p>
+    </div>
+    <div class="index" id="indexList"></div>
+  </section>
+  <section id="view-photographs" class="view"></section>
+  <section id="view-objects" class="view"></section>
+  <section id="view-videos" class="view"></section>
+  <section id="view-bio" class="view"></section>
+</main>
+<footer>
+  <span>© 2026 Your Name</span>
+  <div class="social">
+    <a href="mailto:hello@yourname.com">Email</a>
+    <a href="#" target="_blank" rel="noopener">Instagram</a>
+    <a href="#" target="_blank" rel="noopener">Vimeo</a>
+  </div>
+</footer>
+<div id="lightbox">
+  <button class="close" id="lbClose" aria-label="Close">×</button>
+  <img id="lbImg" src="" alt="" />
+  <div class="cap" id="lbCap"></div>
+</div>
+<script>
+const IMG = (seed, w, h) => `https://picsum.photos/seed/${seed}/${w}/${h}`;
+const SECTIONS = {
+  photographs: {
+    title: "Photographs",
+    sub: "Selected editorial, portrait and documentary work, 2023 — 2026.",
+    type: "grid",
+    items: [
+      { t: "Night Drive",       y: "2026", img: IMG("np-ph1", 900, 1200) },
+      { t: "Faded Light",       y: "2025", img: IMG("np-ph2", 900, 1200) },
+      { t: "Untitled Portrait", y: "2025", img: IMG("np-ph3", 900, 1200) },
+      { t: "Backyard Horses",   y: "2024", img: IMG("np-ph4", 900, 1200) },
+      { t: "Crew, LA",          y: "2024", img: IMG("np-ph5", 900, 1200) },
+      { t: "Neon Study",        y: "2024", img: IMG("np-ph6", 900, 1200) },
+      { t: "Dust",              y: "2023", img: IMG("np-ph7", 900, 1200) },
+      { t: "Frame 04",          y: "2023", img: IMG("np-ph8", 900, 1200) },
+    ],
+  },
+  objects: {
+    title: "Objects",
+    sub: "Still-life and found-object studies.",
+    type: "grid",
+    items: [
+      { t: "Object 01", y: "2025", img: IMG("np-ob1", 900, 1200) },
+      { t: "Object 02", y: "2025", img: IMG("np-ob2", 900, 1200) },
+      { t: "Object 03", y: "2024", img: IMG("np-ob3", 900, 1200) },
+      { t: "Object 04", y: "2024", img: IMG("np-ob4", 900, 1200) },
+      { t: "Object 05", y: "2023", img: IMG("np-ob5", 900, 1200) },
+      { t: "Object 06", y: "2023", img: IMG("np-ob6", 900, 1200) },
+    ],
+  },
+  videos: {
+    title: "Videos",
+    sub: "Films, commercials and visual projects.",
+    type: "videos",
+    items: [
+      { t: "Campaign Film — New York", y: "2025", img: IMG("np-vd1", 1200, 675) },
+      { t: "Riviera Visual",            y: "2025", img: IMG("np-vd2", 1200, 675) },
+      { t: "Night Edit",                 y: "2024", img: IMG("np-vd3", 1200, 675) },
+      { t: "Cities",                    y: "2024", img: IMG("np-vd4", 1200, 675) },
+    ],
+  },
+};
+const BIO = {
+  name: "Your Name",
+  born: "Born in your hometown",
+  based: "Lives and works in your city",
+  roles: ["Artist", "Photographer", "Director"],
+  awards: ["Fellow / award line", "Selected honor"],
+  clients: [
+    "Client One", "Client Two", "Client Three", "Client Four",
+    "Client Five", "Client Six", "Client Seven", "Client Eight",
+  ],
+  email: "hello@yourname.com",
+};
+const navLinks = document.querySelectorAll("[data-nav]");
+const views = document.querySelectorAll(".view");
+function showView(id){
+  views.forEach(v => v.classList.remove("active"));
+  const target = document.getElementById("view-" + id);
+  if (target) target.classList.add("active");
+  navLinks.forEach(a => a.classList.toggle("active", a.dataset.nav === id));
+  document.getElementById("nav").classList.remove("open");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (history.replaceState) history.replaceState(null, "", "#" + id);
+}
+function renderIndex(){
+  const order = Object.keys(SECTIONS);
+  const wrap = document.getElementById("indexList");
+  wrap.innerHTML = order.map((key, i) => {
+    const s = SECTIONS[key];
+    return `<div class="index-row" data-nav="${key}">
+      <span class="num">0${i + 1}</span>
+      <span class="label">${s.title}</span>
+      <span class="desc">${s.sub}</span>
+    </div>`;
+  }).join("");
+  wrap.querySelectorAll("[data-nav]").forEach(el =>
+    el.addEventListener("click", () => showView(el.dataset.nav))
+  );
+}
+function renderGrid(key, s, landscape){
+  const items = s.items.map(it => `
+    <figure class="work ${landscape ? "landscape" : ""}"
+      data-img="${it.img}" data-title="${it.t}">
+      <div class="frame"><img src="${it.img}" alt="${it.t}" loading="lazy" /></div>
+      <figcaption class="meta"><span class="t">${it.t}</span><span class="y">${it.y}</span></figcaption>
+    </figure>`).join("");
+  return `<div class="grid">${items}</div>`;
+}
+function renderVideos(s){
+  const items = s.items.map(it => `
+    <div class="video-card" data-img="${it.img}" data-title="${it.t}">
+      <div class="frame"><img src="${it.img}" alt="${it.t}" loading="lazy" /><div class="play"></div></div>
+      <div class="meta"><span>${it.t}</span><span class="y">${it.y}</span></div>
+    </div>`).join("");
+  return `<div class="media-list">${items}</div>`;
+}
+function renderSection(key){
+  const s = SECTIONS[key];
+  const el = document.getElementById("view-" + key);
+  let body = "";
+  if (s.type === "grid") body = renderGrid(key, s, false);
+  else if (s.type === "videos") body = renderVideos(s);
+  el.innerHTML = `
+    <a class="back" data-nav="home">← Index</a>
+    <h2 class="view-title">${s.title}</h2>
+    <p class="view-sub">${s.sub}</p>
+    ${body}`;
+  el.querySelectorAll("[data-nav]").forEach(a =>
+    a.addEventListener("click", () => showView(a.dataset.nav))
+  );
+  el.querySelectorAll("[data-img]").forEach(card =>
+    card.addEventListener("click", () => openLightbox(card.dataset.img, card.dataset.title))
+  );
+}
+function renderBio(){
+  const el = document.getElementById("view-bio");
+  el.innerHTML = `
+    <a class="back" data-nav="home">← Index</a>
+    <h2 class="view-title">Bio</h2>
+    <div class="bio">
+      <div>
+        <p><strong>${BIO.name}</strong></p>
+        <p>${BIO.born}<br/>${BIO.based}</p>
+        <p>${BIO.roles.join(". ")}</p>
+        <p>${BIO.awards.join(". ")}</p>
+        <div class="contact">
+          <h3>Get in touch</h3>
+          <p><a href="mailto:${BIO.email}">${BIO.email}</a></p>
+        </div>
+      </div>
+      <div class="side">
+        <h3>Selected Clients</h3>
+        <ul class="clients">${BIO.clients.map(c => `<li>${c}</li>`).join("")}</ul>
+      </div>
+    </div>`;
+  el.querySelectorAll("[data-nav]").forEach(a =>
+    a.addEventListener("click", () => showView(a.dataset.nav))
+  );
+}
+const lb = document.getElementById("lightbox");
+const lbImg = document.getElementById("lbImg");
+const lbCap = document.getElementById("lbCap");
+function openLightbox(src, title){
+  lbImg.src = src;
+  lbCap.textContent = title || "";
+  lb.classList.add("open");
+}
+function closeLightbox(){ lb.classList.remove("open"); }
+document.getElementById("lbClose").addEventListener("click", closeLightbox);
+lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+navLinks.forEach(a => a.addEventListener("click", () => showView(a.dataset.nav)));
+document.getElementById("menuToggle").addEventListener("click", () =>
+  document.getElementById("nav").classList.toggle("open")
+);
+renderIndex();
+Object.keys(SECTIONS).forEach(renderSection);
+renderBio();
+const hash = location.hash.replace("#", "");
+if (hash && document.getElementById("view-" + hash)) showView(hash);
+</script>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->
